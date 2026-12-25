@@ -12,7 +12,7 @@ h1{font:700 2rem/1.25 system-ui,sans-serif;margin:.4em 0}h2{font:700 1.35rem sys
 def page(title,desc,body,path):
     h=f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{URL}/{path}">
-<link rel="stylesheet" href="/estilo.css"></head><body><header><div class="w"><a class="logo" href="/">Salud <span>y</span> Familia</a>
+<link rel="stylesheet" href="/estilo.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6072433622844471" crossorigin="anonymous"></script></head><body><header><div class="w"><a class="logo" href="/">Salud <span>y</span> Familia</a>
 <nav><a href="/">Inicio</a><a href="/quienes-somos.html">Quiénes somos</a><a href="/contacto.html">Contacto</a></nav></div></header>
 <main class="w">{body}</main><footer><div class="w">© 2026 Salud y Familia · Un proyecto de SkyNet Genesis · <a href="/politica-de-privacidad.html">Política de privacidad</a> · <a href="/quienes-somos.html">Quiénes somos</a> · <a href="/contacto.html">Contacto</a><br>
 La información de este sitio es educativa y no reemplaza la consulta con un profesional de la salud.</div></footer></body></html>"""
@@ -31,6 +31,7 @@ page(SITE+': guías prácticas de salud para la familia','Guías claras y verifi
  "<h1>Guías prácticas de salud para la familia</h1><p>Artículos claros, cortos y con fuentes verificables sobre prevención, señales de alarma, autismo y neurodesarrollo, y cuidado de niños y adultos mayores.</p>"+cards,'')
 for slug,t,b in json.load(open('paginas.json',encoding='utf-8')): page(t+' | '+SITE,t,b,slug+'.html')
 open('estilo.css','w').write(CSS); open('CNAME','w').write('salud.skynetgenesis.com\n')
+open('ads.txt','w').write('google.com, pub-6072433622844471, DIRECT, f08c47fec0942fa0\n')
 open('robots.txt','w').write(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
 urls=['']+[a['slug']+'.html' for a in A]+[p[0]+'.html' for p in json.load(open('paginas.json',encoding='utf-8'))]
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{URL}/{u}</loc></url>' for u in urls)+'</urlset>')
